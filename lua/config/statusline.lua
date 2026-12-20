@@ -9,20 +9,70 @@
 -- Right: diagnostics, LSP servers (or their progress), filetype, encoding/line endings
 --        when they're unusual, and a mode-coloured position block.
 --
--- Colours come from the Everforest palette below and follow the current mode.
+-- Colours are read from the current colour scheme (see M.tokens below), so they change
+-- with it, and they follow the current mode.
 -- Icons need a Nerd Font; with vim.g.have_nerd_font = false it falls back to plain text.
 local M = {}
 
 local nerd = vim.g.have_nerd_font
 
--- Everforest dark, medium contrast (https://github.com/sainnhe/everforest).
-M.palette = {
-  bg_dim = '#232a2e', bg0 = '#2d353b', bg1 = '#343f44', bg2 = '#3d484d', bg3 = '#475258',
-  fg = '#d3c6aa', grey0 = '#7a8478', grey1 = '#859289', grey2 = '#9da9a0',
-  red = '#e67e80', orange = '#e69875', yellow = '#dbbc7f', green = '#a7c080',
-  aqua = '#83c092', blue = '#7fbbb3', purple = '#d699b6',
+-- Colour tokens. Each one is read from the current colour scheme: the first highlight
+-- group in the list that sets that attribute ('fg' or 'bg') wins. The hex value is used
+-- only if none of them do. The groups are standard ones every modern scheme defines, and
+-- the fallbacks are Everforest dark (medium), so it looks the same with Everforest.
+M.tokens = {
+  -- Surfaces and text
+  surface = { { 'StatusLine' }, 'bg', '#3d484d' }, -- statusline background
+  base    = { { 'Normal' }, 'bg', 'NONE' }, -- editor background; NONE if the scheme is transparent
+  text    = { { 'Normal' }, 'fg', '#d3c6aa' },
+  muted   = { { 'Comment' }, 'fg', '#859289' }, -- filetype, LSP names, folders
+  subtle  = { { 'LineNr' }, 'fg', '#56635f' }, -- inactive winbar
+  border  = { { 'WinSeparator', 'VertSplit' }, 'fg', '#4f585e' }, -- winbar separators
+
+  -- Mode blocks
+  mode_normal   = { { 'DiagnosticOk', 'String' }, 'fg', '#a7c080' },
+  mode_insert   = { { 'DiagnosticInfo', 'Function' }, 'fg', '#7fbbb3' },
+  mode_visual   = { { 'DiagnosticHint', 'Number' }, 'fg', '#d699b6' },
+  mode_replace  = { { 'DiagnosticError', 'Error' }, 'fg', '#e67e80' },
+  mode_command  = { { 'DiagnosticWarn', 'WarningMsg' }, 'fg', '#dbbc7f' },
+  mode_terminal = { { 'Constant' }, 'fg', '#83c092' },
+
+  -- File and Git state
+  modified = { { 'Title' }, 'fg', '#e69875' },
+  readonly = { { 'DiagnosticError', 'Error' }, 'fg', '#e67e80' },
+  branch   = { { 'DiagnosticHint', 'Number' }, 'fg', '#d699b6' },
+  added    = { { 'Added', 'GitSignsAdd', 'diffAdded' }, 'fg', '#a7c080' },
+  changed  = { { 'Changed', 'GitSignsChange', 'diffChanged' }, 'fg', '#7fbbb3' },
+  removed  = { { 'Removed', 'GitSignsDelete', 'diffRemoved' }, 'fg', '#e67e80' },
+
+  -- Diagnostics
+  error = { { 'DiagnosticError' }, 'fg', '#e67e80' },
+  warn  = { { 'DiagnosticWarn' }, 'fg', '#dbbc7f' },
+  info  = { { 'DiagnosticInfo' }, 'fg', '#7fbbb3' },
+  hint  = { { 'DiagnosticHint' }, 'fg', '#d699b6' },
 }
+
+-- The resolved colours, token name -> '#rrggbb'. Filled by M.refresh_palette().
+M.palette = {}
 local p = M.palette
+
+---Read one attribute from the first highlight group in `groups` that sets it.
+local function colour_from(groups, attr)
+  for _, name in ipairs(groups) do
+    local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+    local fg, bg = hl.fg, hl.bg
+    if hl.reverse then fg, bg = bg, fg end -- e.g. the default scheme's StatusLine
+    local value = attr == 'fg' and fg or bg
+    if value then return ('#%06x'):format(value) end
+  end
+end
+
+---Resolve every token from the current colour scheme.
+function M.refresh_palette()
+  for name, token in pairs(M.tokens) do
+    p[name] = colour_from(token[1], token[2]) or token[3]
+  end
+end
 
 M.icons = {
   bar = '▌',
@@ -39,34 +89,40 @@ local icons = M.icons
 
 -- Three-letter label and colour for each mode (first letter of nvim_get_mode().mode).
 local modes = {
-  n = { 'NOR', 'green' }, i = { 'INS', 'blue' }, v = { 'VIS', 'purple' },
-  V = { 'VLN', 'purple' }, ['\22'] = { 'VBL', 'purple' }, s = { 'SEL', 'purple' },
-  S = { 'SLN', 'purple' }, R = { 'REP', 'red' }, c = { 'COM', 'yellow' },
-  t = { 'TRM', 'aqua' }, r = { 'PRO', 'yellow' }, ['!'] = { 'SHL', 'aqua' },
+  n = { 'NOR', 'mode_normal' }, i = { 'INS', 'mode_insert' }, v = { 'VIS', 'mode_visual' },
+  V = { 'VLN', 'mode_visual' }, ['\22'] = { 'VBL', 'mode_visual' }, s = { 'SEL', 'mode_visual' },
+  S = { 'SLN', 'mode_visual' }, R = { 'REP', 'mode_replace' }, c = { 'COM', 'mode_command' },
+  t = { 'TRM', 'mode_terminal' }, r = { 'PRO', 'mode_command' }, ['!'] = { 'SHL', 'mode_terminal' },
 }
 
----Define the statusline's highlight groups. Re-run whenever the colour scheme loads.
+---Re-read the colour scheme and define the statusline's highlight groups.
+---Runs at startup and whenever a colour scheme loads.
 function M.set_highlights()
+  M.refresh_palette()
   local set = function(name, opts) vim.api.nvim_set_hl(0, name, opts) end
-  set('StatusLine', { fg = p.fg, bg = p.bg1 })
-  set('StatusLineNC', { fg = p.grey1, bg = p.bg1 })
-  set('DoomText', { fg = p.fg, bg = p.bg1 })
-  set('DoomDim', { fg = p.grey1, bg = p.bg1 })
-  set('DoomFile', { fg = p.fg, bg = p.bg1, bold = true })
-  set('DoomFileModified', { fg = p.orange, bg = p.bg1, bold = true })
-  set('DoomReadonly', { fg = p.red, bg = p.bg1 })
-  set('DoomBranch', { fg = p.purple, bg = p.bg1, bold = true })
-  set('DoomAdded', { fg = p.green, bg = p.bg1 })
-  set('DoomChanged', { fg = p.yellow, bg = p.bg1 })
-  set('DoomRemoved', { fg = p.red, bg = p.bg1 })
-  set('DoomError', { fg = p.red, bg = p.bg1 })
-  set('DoomWarn', { fg = p.yellow, bg = p.bg1 })
-  set('DoomInfo', { fg = p.blue, bg = p.bg1 })
-  set('DoomHint', { fg = p.aqua, bg = p.bg1 })
-  -- One bar and block group per mode colour.
-  for _, colour in ipairs({ 'green', 'blue', 'purple', 'red', 'yellow', 'aqua' }) do
-    set('DoomBar_' .. colour, { fg = p[colour], bg = p.bg1 })
-    set('DoomPill_' .. colour, { fg = p.bg0, bg = p[colour], bold = true })
+  local bg = p.surface
+  set('StatusLine', { fg = p.text, bg = bg })
+  set('StatusLineNC', { fg = p.muted, bg = bg })
+  set('DoomText', { fg = p.text, bg = bg })
+  set('DoomDim', { fg = p.muted, bg = bg })
+  set('DoomFile', { fg = p.text, bg = bg, bold = true })
+  set('DoomFileModified', { fg = p.modified, bg = bg, bold = true })
+  set('DoomReadonly', { fg = p.readonly, bg = bg })
+  set('DoomBranch', { fg = p.branch, bg = bg, bold = true })
+  set('DoomAdded', { fg = p.added, bg = bg })
+  set('DoomChanged', { fg = p.changed, bg = bg })
+  set('DoomRemoved', { fg = p.removed, bg = bg })
+  set('DoomError', { fg = p.error, bg = bg })
+  set('DoomWarn', { fg = p.warn, bg = bg })
+  set('DoomInfo', { fg = p.info, bg = bg })
+  set('DoomHint', { fg = p.hint, bg = bg })
+  -- A bar and block group per mode colour token.
+  for name in pairs(M.tokens) do
+    if name:match('^mode_') then
+      set('DoomBar_' .. name, { fg = p[name], bg = bg })
+      -- Text on a block uses the editor background (or the bar's, if that's transparent).
+      set('DoomPill_' .. name, { fg = p.base ~= 'NONE' and p.base or bg, bg = p[name], bold = true })
+    end
   end
   M.icon_groups = {} -- rebuilt on demand by M.icon_hl()
 end
@@ -80,7 +136,7 @@ function M.icon_hl(group, bg)
   if not M.icon_groups[key] then
     local name = 'DoomIcon_' .. group .. '_' .. bg:gsub('#', '')
     local src = vim.api.nvim_get_hl(0, { name = group, link = false })
-    vim.api.nvim_set_hl(0, name, { fg = src.fg or p.fg, bg = bg })
+    vim.api.nvim_set_hl(0, name, { fg = src.fg or p.text, bg = bg })
     M.icon_groups[key] = name
   end
   return M.icon_groups[key]
@@ -121,7 +177,7 @@ local function buffer_info(buf)
   elseif bo.modified then
     table.insert(parts, '%#DoomFileModified#' .. icons.modified .. ' ')
   end
-  table.insert(parts, M.file_icon(name, p.bg1))
+  table.insert(parts, M.file_icon(name, p.surface))
   table.insert(parts, (bo.modified and '%#DoomFileModified#' or '%#DoomFile#') .. esc(M.short_path(name)))
   return table.concat(parts)
 end

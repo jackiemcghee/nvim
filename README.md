@@ -221,8 +221,13 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
 - **Update plugins:** run `:PackUpdate`. Commit `nvim-pack-lock.json` to keep versions
   the same on every machine.
 - **Restyle the statusline or winbar:** both are built-in, in `lua/config/statusline.lua`
-  and `lua/config/winbar.lua`. Colours come from the Everforest palette at the top of
-  `statusline.lua`. If you change the contrast below, update the palette to match.
+  and `lua/config/winbar.lua`. Their colours are read from whatever colour scheme is
+  loaded, through the `M.tokens` list at the top of `statusline.lua`, so they change
+  with it. To change which colour a part uses, edit that token's highlight groups.
+- **Switch colour scheme:** Everforest, Nord and Nordic are installed. Try one with
+  `:colorscheme nord` or `:colorscheme nordic`, or browse them all with
+  `:Telescope colorscheme`. To make one the default, change the last line of
+  `lua/plugins/colorscheme.lua`.
 - **Change the colour scheme contrast:** set `vim.g.everforest_background` to `'hard'` or
   `'soft'` in `lua/plugins/colorscheme.lua`.
 - **Turn things off:** set any of these to `false`: `vim.g.autosave`, `vim.g.auto_session`,

@@ -10,15 +10,17 @@ local M = {}
 local sl = require('config.statusline')
 local p, icons = sl.palette, sl.icons
 
+-- Uses the statusline's colour tokens, so it follows the colour scheme too.
+-- (Its ColorScheme handler runs after the statusline's, which refreshes the tokens.)
 function M.set_highlights()
   local set = function(name, opts) vim.api.nvim_set_hl(0, name, opts) end
-  set('WinBar', { fg = p.fg, bg = 'NONE' })
-  set('WinBarNC', { fg = p.grey0, bg = 'NONE' })
-  set('DoomWinbarDir', { fg = p.grey1, bg = 'NONE' })
-  set('DoomWinbarSep', { fg = p.bg3, bg = 'NONE' })
-  set('DoomWinbarFile', { fg = p.fg, bg = 'NONE', bold = true })
-  set('DoomWinbarModified', { fg = p.orange, bg = 'NONE', bold = true })
-  set('DoomWinbarInactive', { fg = p.grey0, bg = 'NONE' })
+  set('WinBar', { fg = p.text, bg = p.base })
+  set('WinBarNC', { fg = p.subtle, bg = p.base })
+  set('DoomWinbarDir', { fg = p.muted, bg = p.base })
+  set('DoomWinbarSep', { fg = p.border, bg = p.base })
+  set('DoomWinbarFile', { fg = p.text, bg = p.base, bold = true })
+  set('DoomWinbarModified', { fg = p.modified, bg = p.base, bold = true })
+  set('DoomWinbarInactive', { fg = p.subtle, bg = p.base })
 end
 
 local function esc(s) return (s:gsub('%%', '%%%%')) end
@@ -37,7 +39,7 @@ function M.render()
   local dir_hl = active and '%#DoomWinbarDir#' or '%#DoomWinbarInactive#'
 
   local out = { ' ' }
-  if active then table.insert(out, sl.file_icon(name, 'NONE')) end
+  if active then table.insert(out, sl.file_icon(name, p.base)) end
   for _, dir in ipairs(parts) do
     table.insert(out, dir_hl .. esc(dir) .. sep)
   end
