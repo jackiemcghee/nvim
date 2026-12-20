@@ -203,7 +203,7 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
 | Path | What it does |
 | --- | --- |
 | `init.lua` | Entry point and leader key. Loads the modules below in order. |
-| `lua/config/` | Built-in behaviour: options, key bindings, autocommands, LSP, diagnostics, Doom-style statusline and winbar, sessions, terminal and background `git fetch`. |
+| `lua/config/` | Built-in behaviour: options, key bindings, autocommands, LSP, diagnostics, Doom-style statusline, sessions, terminal and background `git fetch`. |
 | `lua/config/pack.lua` | **The plugin list.** Uses the built-in `vim.pack`. |
 | `lua/plugins/` | Setup for each plugin area, one file per area. |
 | `lua/plugins/lsp.lua` | **The list of servers, formatters and linters to install** (via Mason). |
@@ -220,10 +220,10 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   configure it in a file under `lua/plugins/`.
 - **Update plugins:** run `:PackUpdate`. Commit `nvim-pack-lock.json` to keep versions
   the same on every machine.
-- **Restyle the statusline or winbar:** both are built-in, in `lua/config/statusline.lua`
-  and `lua/config/winbar.lua`. Their colours are read from whatever colour scheme is
-  loaded, through the `M.tokens` list at the top of `statusline.lua`, so they change
-  with it. To change which colour a part uses, edit that token's highlight groups.
+- **Restyle the statusline:** it's built-in, in `lua/config/statusline.lua`. Its colours
+  are read from whatever colour scheme is loaded, through the `M.tokens` list at the top
+  of that file, so they change with it. To change which colour a part uses, edit that
+  token's highlight groups.
 - **Switch colour scheme:** Everforest, Nord and Nordic are installed. Try one with
   `:colorscheme nord` or `:colorscheme nordic`, or browse them all with
   `:Telescope colorscheme`. To make one the default, change the last line of

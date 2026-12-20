@@ -26,8 +26,6 @@ M.tokens = {
   base    = { { 'Normal' }, 'bg', 'NONE' }, -- editor background; NONE if the scheme is transparent
   text    = { { 'Normal' }, 'fg', '#d3c6aa' },
   muted   = { { 'Comment' }, 'fg', '#859289' }, -- filetype, LSP names, folders
-  subtle  = { { 'LineNr' }, 'fg', '#56635f' }, -- inactive winbar
-  border  = { { 'WinSeparator', 'VertSplit' }, 'fg', '#4f585e' }, -- winbar separators
 
   -- Mode blocks
   mode_normal   = { { 'DiagnosticOk', 'String' }, 'fg', '#a7c080' },
@@ -83,7 +81,6 @@ M.icons = {
   warn = nerd and '\u{f071}' or 'W',
   info = nerd and '\u{f05a}' or 'I',
   hint = nerd and '\u{f0335}' or 'H',
-  separator = nerd and '\u{f105}' or '>',
 }
 local icons = M.icons
 
@@ -142,7 +139,7 @@ function M.icon_hl(group, bg)
   return M.icon_groups[key]
 end
 
----File icon for a buffer name as a statusline/winbar string, or '' without mini.icons.
+---File icon for a buffer name as a statusline string, or '' without mini.icons.
 function M.file_icon(name, bg)
   if not (nerd and _G.MiniIcons) then return '' end
   local ok, icon, group = pcall(MiniIcons.get, 'file', name)
