@@ -1,8 +1,9 @@
 # Neovim 0.13 config
 
 A modular config that uses built-in Neovim features first and adds plugins only where
-they clearly do the job better. The colour scheme is Everforest (dark, medium contrast)
-and the key bindings follow Vim and Neovim conventions.
+they clearly do the job better. The colour scheme is BreezeNV (KDE Breeze Dark
+backgrounds with Nordic's text colours, in `colors/breezenv.lua`) and the key bindings
+follow Vim and Neovim conventions.
 
 Leader is **Space**. Press it and wait: which-key lists every binding under it.
 
@@ -224,11 +225,16 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   are read from whatever colour scheme is loaded, through the `M.tokens` list at the top
   of that file, so they change with it. To change which colour a part uses, edit that
   token's highlight groups.
-- **Switch colour scheme:** Everforest, Nord and Nordic are installed. Try one with
-  `:colorscheme nord` or `:colorscheme nordic`, or browse them all with
+- **Switch colour scheme:** BreezeNV is the default; Everforest, Nord and Nordic are
+  installed too. Try one with `:colorscheme everforest`, `:colorscheme nord` or
+  `:colorscheme nordic`, or browse them all with
   `:Telescope colorscheme`. To make one the default, change the last line of
   `lua/plugins/colorscheme.lua`.
-- **Change the colour scheme contrast:** set `vim.g.everforest_background` to `'hard'` or
+- **Change BreezeNV's backgrounds:** edit the `breeze` table at the top of
+  `colors/breezenv.lua`. The editor itself has no background, so the terminal's shows
+  through; for a solid one, set `transparent.bg` to `false` there. BreezeNV is
+  built on nordic.nvim, so keep that plugin installed.
+- **Change the Everforest contrast:** set `vim.g.everforest_background` to `'hard'` or
   `'soft'` in `lua/plugins/colorscheme.lua`.
 - **Turn things off:** set any of these to `false`: `vim.g.autosave`, `vim.g.auto_session`,
   `vim.g.git_auto_fetch` or `vim.g.autoformat`.
