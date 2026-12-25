@@ -6,7 +6,9 @@ local autocmd = function(event, opts)
 end
 
 -- Briefly highlight yanked text.
-autocmd('TextYankPost', { callback = function() vim.hl.on_yank() end })
+autocmd('TextYankPost', {
+  callback = function() vim.hl.hl_op({ higroup = require('config.gyaru').yank_group() }) end,
+})
 
 -- Autosave when leaving a buffer or the editor loses focus.
 -- Set vim.g.autosave = false to turn it off.

@@ -63,6 +63,9 @@ vim.pack.add({
   gh('stevearc/conform.nvim'),
   gh('mfussenegger/nvim-lint'),
 
+  -- Debugging
+  gh('mfussenegger/nvim-dap'),
+
   -- Markdown
   gh('MeanderingProgrammer/render-markdown.nvim'),
 
@@ -80,6 +83,7 @@ for _, mod in ipairs({
   'plugins.lsp',
   'plugins.format',
   'plugins.lint',
+  'plugins.debug',
   'plugins.markdown',
   'plugins.claude',
 }) do

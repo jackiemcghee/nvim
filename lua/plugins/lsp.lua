@@ -25,6 +25,7 @@ local tools = {
   'templ', -- remove if you don't use templ
 
   -- Rust: rust-analyzer comes from rustup, see config/lsp.lua.
+  'codelldb', -- debugger, see plugins/debug.lua
 
   -- Markdown
   'markdown-oxide', -- wiki-links, backlinks, heading completion

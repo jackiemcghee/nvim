@@ -1,5 +1,11 @@
 -- Rust (RustRover-like): Clippy on save, all features, proc macros, rich inlay hints.
 return {
+  -- The Run and Debug lenses. Set here because these take priority over nvim-lspconfig's
+  -- own Run, which freezes Neovim until the program ends.
+  commands = {
+    ['rust-analyzer.runSingle'] = function(command) require('config.rust').run(command) end,
+    ['rust-analyzer.debugSingle'] = function(command) require('config.rust').debug(command) end,
+  },
   settings = {
     ['rust-analyzer'] = {
       check = { command = 'clippy' },

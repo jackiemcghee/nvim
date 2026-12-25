@@ -99,6 +99,25 @@ typing a new line, then `:w` to apply. `<CR>` opens, `-` goes up, `g?` shows hel
 | `<leader>cf` | n, x | Format buffer / selection |
 | `<leader>tf` | n | Toggle format on save |
 
+### nvim-dap (debugging): `lua/plugins/debug.lua`
+
+Set a breakpoint, then put the cursor on the line below a Rust `Run | Debug` lens, press
+`grl` and pick Debug. Variables open in a side panel, where `<CR>` expands a value.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>db` | n | Toggle breakpoint |
+| `<leader>dB` | n | Conditional breakpoint |
+| `<leader>dc` | n | Continue |
+| `<leader>dC` | n | Run to cursor |
+| `<leader>do` | n | Step over |
+| `<leader>di` | n | Step into |
+| `<leader>dO` | n | Step out |
+| `<leader>dt` | n | Stop debugging |
+| `<leader>dv` | n | Toggle variables panel |
+| `<leader>dh` | n, x | Show value under cursor / selection |
+| `<leader>dr` | n | Toggle debug console |
+
 ### treesitter-context (sticky scroll): `lua/plugins/treesitter.lua`
 
 | Key | Mode | Action |
@@ -129,6 +148,15 @@ opens as a side-by-side diff.
 | `<leader>as` | n (in Oil) | Add file under cursor to Claude's context |
 | `<leader>aa` | n | Accept Claude's proposed change (in its diff) |
 | `<leader>ad` | n | Reject Claude's proposed change |
+| `<leader>aR` | n, x | Roast the file / selection in a split on the right, with fixes (`:Roast`, in `lua/config/roast.lua`) |
+| `<leader>aB` | n, x | Roast battle: Kirara roasts, Momo defends, Kirara has the last word (`:Roast!`) |
+
+In a roast, `<CR>` jumps to the code a point is about and `q` closes it (and cancels it if
+it's still running). A battle makes three Claude calls, so it's slower than a plain roast.
+
+Kirara keeps a grudge book per project, so she notices repeat offences, and a running score
+against Momo. `:Grudges` shows both and `:Grudges!` burns the current project's book. They
+live in `~/.local/state/nvim/gyaru.json` (`lua/config/grudges.lua`).
 
 This needs the Claude Code CLI installed: `claude --version` should work in your shell.
 
@@ -156,7 +184,7 @@ This needs the Claude Code CLI installed: `claude --version` should work in your
 | `<leader>tw` | n | Toggle wrap | `config/keymaps.lua` |
 | `<leader>tv` | n | Toggle inline diagnostic text | `config/keymaps.lua` |
 | `<leader>th` | n | Toggle inlay hints | `config/lsp.lua` |
-| `grl` | n | Run code lens | `config/lsp.lua` |
+| `grl` | n | Run code lens (Rust: Run opens a terminal split, `q` closes it) | `config/lsp.lua` |
 | `gD` | n | Go to declaration | `config/lsp.lua` |
 | `<leader>tt` | n | Toggle terminal (bottom split) | `config/keymaps.lua` |
 | `<Esc><Esc>` | t | Leave terminal mode | `config/keymaps.lua` |
@@ -236,5 +264,5 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   built on nordic.nvim, so keep that plugin installed.
 - **Change the Everforest contrast:** set `vim.g.everforest_background` to `'hard'` or
   `'soft'` in `lua/plugins/colorscheme.lua`.
-- **Turn things off:** set any of these to `false`: `vim.g.autosave`, `vim.g.auto_session`,
+- **Turn things off:** set any of these to `false`: `vim.g.gyaru`, `vim.g.autosave`, `vim.g.auto_session`,
   `vim.g.git_auto_fetch` or `vim.g.autoformat`.

@@ -1,6 +1,6 @@
 -- A Doom-modeline-style statusline, built on the built-in 'statusline' option.
 --
---   ▌ NOR   ● <icon> l/config/statusline.lua  <branch> main +3 ~1
+--   ▌ NORMAL  ● <icon> l/config/statusline.lua  <branch> main +3 ~1
 --                      ...  <err> 2 <warn> 1  lua_ls  lua   12:4 45% 
 --
 -- Left:  a mode-coloured bar and mode block, buffer state, file icon and a
@@ -84,12 +84,13 @@ M.icons = {
 }
 local icons = M.icons
 
--- Three-letter label and colour for each mode (first letter of nvim_get_mode().mode).
+-- Name and colour for each mode (first letter of nvim_get_mode().mode).
 local modes = {
-  n = { 'NOR', 'mode_normal' }, i = { 'INS', 'mode_insert' }, v = { 'VIS', 'mode_visual' },
-  V = { 'VLN', 'mode_visual' }, ['\22'] = { 'VBL', 'mode_visual' }, s = { 'SEL', 'mode_visual' },
-  S = { 'SLN', 'mode_visual' }, R = { 'REP', 'mode_replace' }, c = { 'COM', 'mode_command' },
-  t = { 'TRM', 'mode_terminal' }, r = { 'PRO', 'mode_command' }, ['!'] = { 'SHL', 'mode_terminal' },
+  n = { 'NORMAL', 'mode_normal' }, i = { 'INSERT', 'mode_insert' }, v = { 'VISUAL', 'mode_visual' },
+  V = { 'V-LINE', 'mode_visual' }, ['\22'] = { 'V-BLOCK', 'mode_visual' }, s = { 'SELECT', 'mode_visual' },
+  S = { 'S-LINE', 'mode_visual' }, ['\19'] = { 'S-BLOCK', 'mode_visual' }, R = { 'REPLACE', 'mode_replace' },
+  c = { 'COMMAND', 'mode_command' }, t = { 'TERMINAL', 'mode_terminal' }, r = { 'PROMPT', 'mode_command' },
+  ['!'] = { 'SHELL', 'mode_terminal' },
 }
 
 ---Re-read the colour scheme and define the statusline's highlight groups.
@@ -243,6 +244,8 @@ function M.render()
     git(buf),
   })
   local right = join({
+    require('config.gyaru').lurk(),
+    require('config.gyaru').mood(buf),
     diagnostics(buf),
     lsp(buf),
     vim.bo[buf].filetype ~= '' and ('%#DoomDim#' .. vim.bo[buf].filetype) or '',

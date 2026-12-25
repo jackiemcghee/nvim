@@ -48,6 +48,10 @@
       "rev": "d17a2f73689f47359025804a41b9a9451acf5286",
       "src": "https://github.com/AlexvZyl/nordic.nvim"
     },
+    "nvim-dap": {
+      "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
+      "src": "https://github.com/mfussenegger/nvim-dap"
+    },
     "nvim-lint": {
       "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
