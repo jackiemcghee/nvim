@@ -2,6 +2,7 @@
 --
 --   grudge book   the name of each problem she has called out, kept per project
 --   scoreboard    points won by Kirara and Momo across all roast battles
+--   hit counter   how many times you have opened the grudge book, because it is 1999
 --
 -- Kept in ~/.local/state/nvim/gyaru.json. Only problem names, file names, counts and dates
 -- are stored, never code. A project's grudges are sent along with its next roast.
@@ -121,16 +122,25 @@ vim.api.nvim_create_user_command('Grudges', function(o)
     return gyaru.notify('Fine. Clean slate. I still remember, though 🔥')
   end
 
-  local lines = { '~*~ 🔪 THE GRUDGE BOOK 🔪 ~*~', '🎀 ' .. where, '' }
+  data.visits = (data.visits or 0) + 1
+  save(data)
+
+  local lines = { '░▒▓█ THE GRUDGE BOOK █▓▒░  🔪', '~*~ ' .. where .. ' ~*~', '' }
   for i = #list, 1, -1 do
     local g = list[i]
     lines[#lines + 1] = ('- %s  (%s, x%d, %s)'):format(g.title, g.file, g.count, g.last)
   end
   if #list == 0 then lines[#lines + 1] = "Empty. You're either perfect or you haven't run :Roast ✨" end
   local s = data.score
-  vim.list_extend(lines, { '', ('👑 Kirara %d : %d Momo 🍑'):format(s.kirara, s.momo) })
+  vim.list_extend(lines, {
+    '',
+    ('(¬_¬) Kirara %d : %d Momo ʕ•ᴥ•ʔ'):format(s.kirara, s.momo),
+    '',
+    ('you are visitor no. [%06d]'):format(data.visits),
+    'best viewed in Neovim at 800x600',
+  })
   local buf = vim.api.nvim_create_buf(false, true)
-  vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.tbl_map(gyaru.glyphify, lines))
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.tbl_map(gyaru.kaomojify, lines))
   vim.bo[buf].modifiable = false
   vim.bo[buf].bufhidden = 'wipe'
   vim.api.nvim_open_win(buf, true, { split = 'below', height = math.min(#lines, 15) })

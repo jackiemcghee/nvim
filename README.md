@@ -158,6 +158,10 @@ Kirara keeps a grudge book per project, so she notices repeat offences, and a ru
 against Momo. `:Grudges` shows both and `:Grudges!` burns the current project's book. They
 live in `~/.local/state/nvim/gyaru.json` (`lua/config/grudges.lua`).
 
+Kirara and Momo speak in emoticons and kaomoji, not icons, using characters that Iosevka
+Term has (other fonts may be missing a few). The exception is the knife in the statusline,
+which is a Nerd Font glyph and stays that way.
+
 This needs the Claude Code CLI installed: `claude --version` should work in your shell.
 
 ### Plugin defaults worth knowing (not changed by this config)
