@@ -16,7 +16,7 @@ local M = {}
 
 local group = vim.api.nvim_create_augroup('user_gyaru', { clear = true })
 local ERROR = vim.diagnostic.severity.ERROR
-M.nickname = 'Hachi-pi' -- from "hachi", eight: the first roast scored 8/10
+M.nickname = 'Jax' -- never Jack
 
 -- The statusline knife. Do not touch the knife.
 M.knife = vim.g.have_nerd_font and '\u{f09fb}' or '-|==>'
