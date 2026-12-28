@@ -4,7 +4,8 @@ local opt = vim.opt
 -- Appearance
 opt.number = true
 opt.relativenumber = true -- with 'number' on, the current line shows its real number
-opt.cursorline = false
+opt.cursorline = true -- needed for the current line number to get its own colour...
+opt.cursorlineopt = 'number' -- ...but highlight only the number, not the whole line
 opt.signcolumn = 'yes' -- always reserve space for git/diagnostic signs
 opt.termguicolors = true
 opt.winborder = 'rounded' -- borders on all floating windows (hover, diagnostics, ...)

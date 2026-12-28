@@ -12,4 +12,4 @@ require("nordic").setup({
 })
 
 vim.o.background = "dark"
-vim.cmd.colorscheme("breezenv") -- colors/breezenv.lua: Breeze Dark backgrounds, Nordic text
+vim.cmd.colorscheme("motoko") -- colors/motoko.lua: Breeze Dark backgrounds, Nordic-derived text

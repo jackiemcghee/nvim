@@ -32,8 +32,8 @@ vim.pack.add({
   gh('nvim-lua/plenary.nvim'),
   gh('nvim-mini/mini.nvim'), -- icons, pairs, surround, text objects
 
-  -- Look. BreezeNV (colors/breezenv.lua) is the one loaded and needs nordic.nvim;
-  -- the others are installed so you can switch with :colorscheme everforest, nord or nordic.
+  -- Look. Motoko (colors/motoko.lua) is the one loaded and needs no plugin;
+  -- these are installed so you can switch with :colorscheme everforest, nord or nordic.
   gh('sainnhe/everforest'),
   gh('shaunsingh/nord.nvim'),
   gh('AlexvZyl/nordic.nvim'),

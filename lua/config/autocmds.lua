@@ -55,6 +55,20 @@ autocmd('FileType', {
   end,
 })
 
+-- 'cursorlineopt' is "number" (see config/options.lua), but these lists have no line
+-- numbers and use the cursor line to show the selected item, so highlight all of it there.
+local full_cursorline = {
+  DiffviewFiles = true, DiffviewFileHistory = true, ['gitsigns-diff'] = true, mason = true,
+}
+autocmd({ 'FileType', 'BufWinEnter' }, {
+  callback = function(ev)
+    if not full_cursorline[vim.bo[ev.buf].filetype] then return end
+    for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+      vim.wo[win][0].cursorlineopt = 'both'
+    end
+  end,
+})
+
 -- Cleaner terminal buffers.
 autocmd('TermOpen', {
   callback = function()
