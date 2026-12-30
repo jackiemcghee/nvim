@@ -14,10 +14,14 @@ vim.g.maplocalleader = '\\'
 -- Set to false if your terminal font is not a Nerd Font (icons fall back to ASCII).
 vim.g.have_nerd_font = true
 
+-- Start with a blank slate. Set to true to restore each folder's last session (config/session.lua).
+vim.g.auto_session = false
+
 -- Built-in features
 require('config.options')
 require('config.filetypes')
 require('config.diagnostics')
+require('config.unused')
 require('config.keymaps')
 require('config.autocmds')
 require('config.statusline')

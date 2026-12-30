@@ -75,6 +75,7 @@ local p = {
 	red_bright = "#C5727A",
 	magenta = "#B48EAD",
 	magenta_bright = "#BE9DB8",
+	hot_pink = "#FF69B4", -- Kirara's pink (see lua/config/gyaru.lua)
 }
 
 -- Diff backgrounds: a tint of each colour over the Breeze background.
@@ -174,7 +175,7 @@ local groups = {
 	Structure = { link = "Type" },
 	Typedef = { link = "Type" },
 	Special = { fg = p.blue },
-	Delimiter = { italic = true, fg = p.gray_light },
+	Delimiter = { fg = p.gray_light },
 	Underlined = { underline = true },
 	Bold = { bold = true },
 	Italic = { italic = true },
@@ -233,6 +234,8 @@ local groups = {
 	DiagnosticUnderlineHint = { undercurl = true, sp = p.green_bright },
 	DiagnosticText = { bg = p.window },
 	LspSignatureActiveParameter = { bg = p.window, underline = true, bold = true },
+	-- Inlay hints, in Kirara's pink so they never look like code. Lower the amount for softer.
+	LspInlayHint = { fg = blend(p.hot_pink, p.view, 1) },
 	LspCodeLens = { fg = p.gray },
 	LspInfoBorder = { link = "FloatBorder" },
 

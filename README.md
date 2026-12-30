@@ -118,7 +118,9 @@ Set a breakpoint, then put the cursor on the line below a Rust `Run | Debug` len
 | `<leader>dh` | n, x | Show value under cursor / selection |
 | `<leader>dr` | n | Toggle debug console |
 
-### treesitter-context (sticky scroll): `lua/plugins/treesitter.lua`
+### treesitter-context: `lua/plugins/treesitter.lua`
+
+The sticky header is off; `:TSContext toggle` turns it on until you quit.
 
 | Key | Mode | Action |
 | --- | --- | --- |
@@ -266,7 +268,11 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   or a single highlight group below it. The editor itself has no background, so the
   terminal's shows through; for a solid one, set `bg = p.view` on `Normal` and `NormalNC`
   there. Motoko is standalone: it needs no plugins.
+- **Make unused code brighter or dimmer:** change `AMOUNT` at the top of
+  `lua/config/unused.lua` (1 is full colour).
 - **Change the Everforest contrast:** set `vim.g.everforest_background` to `'hard'` or
   `'soft'` in `lua/plugins/colorscheme.lua`.
-- **Turn things off:** set any of these to `false`: `vim.g.gyaru`, `vim.g.autosave`, `vim.g.auto_session`,
+- **Turn things off:** set any of these to `false`: `vim.g.gyaru`, `vim.g.autosave`,
   `vim.g.git_auto_fetch` or `vim.g.autoformat`.
+- **Restore sessions:** off by default, so `nvim` starts blank. Set `vim.g.auto_session = true`
+  in `init.lua` to reopen each folder's last files.
