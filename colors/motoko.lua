@@ -75,7 +75,7 @@ local p = {
 	red_bright = "#C5727A",
 	magenta = "#B48EAD",
 	magenta_bright = "#BE9DB8",
-	hot_pink = "#FF69B4", -- Kirara's pink (see lua/config/gyaru.lua)
+	hot_pink = "#FF69B4", -- Kirara's pink, in memory of the gyaru who used to live in this config
 }
 
 -- Diff backgrounds: a tint of each colour over the Breeze background.
@@ -124,6 +124,7 @@ local groups = {
 	QuickFixLine = { bg = p.window, bold = true },
 	Search = { bg = p.window, fg = p.yellow_bright, bold = true, underline = true },
 	IncSearch = { bg = p.yellow, fg = p.window, bold = true },
+	YankFlash = { bg = p.hot_pink, fg = p.view, bold = true }, -- see lua/config/autocmds.lua
 	CurSearch = { link = "IncSearch" },
 	SpecialKey = { fg = p.gray_light },
 	SpellBad = { sp = p.red_bright, undercurl = true },

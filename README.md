@@ -150,19 +150,6 @@ opens as a side-by-side diff.
 | `<leader>as` | n (in Oil) | Add file under cursor to Claude's context |
 | `<leader>aa` | n | Accept Claude's proposed change (in its diff) |
 | `<leader>ad` | n | Reject Claude's proposed change |
-| `<leader>aR` | n, x | Roast the file / selection in a split on the right, with fixes (`:Roast`, in `lua/config/roast.lua`) |
-| `<leader>aB` | n, x | Roast battle: Kirara roasts, Momo defends, Kirara has the last word (`:Roast!`) |
-
-In a roast, `<CR>` jumps to the code a point is about and `q` closes it (and cancels it if
-it's still running). A battle makes three Claude calls, so it's slower than a plain roast.
-
-Kirara keeps a grudge book per project, so she notices repeat offences, and a running score
-against Momo. `:Grudges` shows both and `:Grudges!` burns the current project's book. They
-live in `~/.local/state/nvim/gyaru.json` (`lua/config/grudges.lua`).
-
-Kirara and Momo speak in emoticons and kaomoji, not icons, using characters that Iosevka
-Term has (other fonts may be missing a few). The exception is the knife in the statusline,
-which is a Nerd Font glyph and stays that way.
 
 This needs the Claude Code CLI installed: `claude --version` should work in your shell.
 
@@ -185,10 +172,10 @@ This needs the Claude Code CLI installed: `claude --version` should work in your
 | `<leader>bo` | n | Close other buffers | `config/keymaps.lua` |
 | `<` / `>` | v | Indent and keep selection | `config/keymaps.lua` |
 | `J` / `K` | v | Move selection down / up | `config/keymaps.lua` |
-| `<leader>cd` | n | Diagnostics for current line | `config/keymaps.lua` |
+| `<leader>cd` | n | Diagnostics for current line, in a pop-up box | `config/keymaps.lua` |
 | `<leader>xq` | n | All diagnostics to quickfix | `config/keymaps.lua` |
 | `<leader>tw` | n | Toggle wrap | `config/keymaps.lua` |
-| `<leader>tv` | n | Toggle inline diagnostic text | `config/keymaps.lua` |
+| `<leader>tv` | n | Toggle inline diagnostic text (off by default) | `config/keymaps.lua` |
 | `<leader>th` | n | Toggle inlay hints | `config/lsp.lua` |
 | `grl` | n | Run code lens (Rust: Run opens a terminal split, `q` closes it) | `config/lsp.lua` |
 | `gD` | n | Go to declaration | `config/lsp.lua` |
@@ -255,6 +242,7 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   configure it in a file under `lua/plugins/`.
 - **Update plugins:** run `:PackUpdate`. Commit `nvim-pack-lock.json` to keep versions
   the same on every machine.
+- **Rearrange the gutter** (git | diagnostics | line numbers): `lua/config/gutter.lua`.
 - **Restyle the statusline:** it's built-in, in `lua/config/statusline.lua`. Its colours
   are read from whatever colour scheme is loaded, through the `M.tokens` list at the top
   of that file, so they change with it. To change which colour a part uses, edit that
@@ -272,7 +260,7 @@ progress). Restart Neovim once it has finished so the tree-sitter parsers can be
   `lua/config/unused.lua` (1 is full colour).
 - **Change the Everforest contrast:** set `vim.g.everforest_background` to `'hard'` or
   `'soft'` in `lua/plugins/colorscheme.lua`.
-- **Turn things off:** set any of these to `false`: `vim.g.gyaru`, `vim.g.autosave`,
+- **Turn things off:** set any of these to `false`: `vim.g.autosave`,
   `vim.g.git_auto_fetch` or `vim.g.autoformat`.
 - **Restore sessions:** off by default, so `nvim` starts blank. Set `vim.g.auto_session = true`
   in `init.lua` to reopen each folder's last files.

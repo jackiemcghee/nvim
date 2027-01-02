@@ -5,9 +5,11 @@ local autocmd = function(event, opts)
   vim.api.nvim_create_autocmd(event, opts)
 end
 
--- Briefly highlight yanked text.
+-- Briefly highlight yanked text. Motoko sets its own YankFlash colour; other colour
+-- schemes use their search colour.
+vim.api.nvim_set_hl(0, 'YankFlash', { link = 'IncSearch', default = true })
 autocmd('TextYankPost', {
-  callback = function() vim.hl.hl_op({ higroup = require('config.gyaru').yank_group() }) end,
+  callback = function() vim.hl.hl_op({ higroup = 'YankFlash' }) end,
 })
 
 -- Autosave when leaving a buffer or the editor loses focus.

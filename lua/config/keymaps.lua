@@ -28,7 +28,7 @@ map('v', 'J', ":m '>+1<cr>gv=gv", { desc = 'Move selection down', silent = true 
 map('v', 'K', ":m '<-2<cr>gv=gv", { desc = 'Move selection up', silent = true })
 
 -- Diagnostics
-map('n', '<leader>cd', vim.diagnostic.open_float, { desc = 'Line diagnostics' })
+map('n', '<leader>cd', function() require('config.diagnostics').show() end, { desc = 'Line diagnostics' })
 map('n', '<leader>xq', vim.diagnostic.setqflist, { desc = 'Diagnostics to quickfix' })
 
 -- Toggles

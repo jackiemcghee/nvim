@@ -244,8 +244,6 @@ function M.render()
     git(buf),
   })
   local right = join({
-    require('config.gyaru').lurk(),
-    require('config.gyaru').mood(buf),
     diagnostics(buf),
     lsp(buf),
     vim.bo[buf].filetype ~= '' and ('%#DoomDim#' .. vim.bo[buf].filetype) or '',
